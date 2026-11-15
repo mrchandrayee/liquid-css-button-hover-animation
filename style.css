@@ -1,0 +1,66 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:Inter,Arial,Helvetica,sans-serif;background:#050609;color:#eef3ff}
+html,body{margin:0;min-width:320px;min-height:100%;background:#050609}
+body{min-height:100vh}
+button{font:inherit}
+.showcase{width:min(100% - 34px,720px);margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:30px 0 22px}
+.page-heading{text-align:center;margin:0 0 32px}
+.page-heading h1{margin:0;color:#a9caff;font-size:clamp(20px,3.5vw,29px);line-height:1.12;font-weight:750;text-shadow:0 0 10px rgba(41,110,255,.7),0 0 22px rgba(41,110,255,.22)}
+.demo-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:16px;align-items:stretch}
+.preview-panel,.code-panel{position:relative;min-width:0;min-height:350px;border:1px solid #173b2b;border-radius:14px;background:radial-gradient(ellipse at 50% 52%,#101a1b 0%,#080c0d 65%);overflow:hidden}
+.preview-panel{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 10px 15px}
+.panel-label{align-self:flex-start;color:#596c66;font-size:8px;letter-spacing:1.5px;font-weight:700}
+.button-stage{flex:1;display:grid;place-items:center;width:100%;min-height:210px;perspective:800px}
+.preview-caption{margin:0;color:#7d858a;font-size:9px}
+.effect-button{position:relative;isolation:isolate;display:grid;place-items:center;min-width:128px;height:39px;padding:0 24px;overflow:hidden;border:1px solid rgba(0,217,255,.65);border-radius:999px;background:rgba(5,18,27,.8);color:#eafaff;font-size:10px;font-weight:650;cursor:pointer;transition:transform .35s ease,box-shadow .35s ease,color .35s ease,background .35s ease}
+.effect-button span{position:relative;z-index:2;white-space:nowrap}
+.effect-button:focus-visible{outline:2px solid #a9caff;outline-offset:5px}
+.code-panel{border-color:#174457;background:#080a0e;box-shadow:0 0 18px rgba(0,153,220,.06)}
+.code-topbar{height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;border-bottom:1px solid #1b252c;background:#111318;color:#87939c;font-size:8px}
+.window-dots{display:flex;gap:6px}
+.window-dots i{width:7px;height:7px;border-radius:50%;background:#3c444d}
+.code-content{height:calc(100% - 36px);max-height:440px;overflow:auto;margin:0;padding:14px 13px 18px;color:#d7e1e8;font:clamp(7px,1.15vw,9px)/1.58 "SFMono-Regular",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.controls{display:flex;align-items:center;justify-content:center;gap:24px;margin:16px 0 0}
+.nav-btn{min-width:78px;padding:9px 12px;border:1px solid #22262d;border-radius:8px;background:#15171c;color:#d5d9e0;font-size:9px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.nav-btn:hover:not(:disabled){background:#242832;border-color:#4c5664;transform:translateY(-1px)}
+.nav-btn:disabled{opacity:.35;cursor:not-allowed}
+.slide-count{min-width:28px;text-align:center;color:#9da6b0;font-size:9px;font-variant-numeric:tabular-nums}
+footer{margin-top:auto;padding-top:32px;text-align:center;color:#45515e;font-size:8px;letter-spacing:2px}
+
+/* 1 — Liquid Wave: source values transcribed from the visible editor */
+.wave-btn::before{content:"";position:absolute;width:220%;height:300%;left:-60%;top:100%;background:linear-gradient(90deg,#00eaff,#8077ff,#00eaff);border-radius:45%;transition:1s;z-index:1}
+.wave-btn:hover::before,.wave-btn.is-active::before{top:-90%;animation:waveRotate 5s linear infinite}
+.wave-btn:hover,.wave-btn.is-active{box-shadow:0 0 15px #00eaff,0 0 40px #00eaff;transform:translateY(-5px)}
+@keyframes waveRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* 2 — Goo Bubble */
+.goo-btn::before,.goo-btn::after{content:"";position:absolute;border-radius:50%;filter:blur(3px);transition:.8s;z-index:1}
+.goo-btn::before{width:140px;height:140px;left:-180px;top:-50px;background:radial-gradient(circle,#00eaff,#2563eb)}
+.goo-btn::after{width:130px;height:130px;right:-180px;bottom:-50px;background:radial-gradient(circle,#ff00d4,#7c3aed)}
+.goo-btn:hover::before,.goo-btn.is-active::before{left:30px;transform:scale(1.4) rotate(25deg)}
+.goo-btn:hover::after,.goo-btn.is-active::after{right:25px;transform:scale(1.5) rotate(-25deg)}
+.goo-btn:hover,.goo-btn.is-active{transform:scale(1.08);box-shadow:0 0 20px #7c3aed,0 0 60px rgba(124,58,237,.5)}
+
+/* 3 — Neon Liquid */
+.neon-btn::before{content:"";position:absolute;width:250%;height:250%;left:-75%;top:100%;border-radius:45%;background:linear-gradient(45deg,#00ffcc,#00eaff,#00ff88,#00ffcc);transition:1s;z-index:1}
+.neon-btn:hover::before,.neon-btn.is-active::before{top:-75%;animation:neonSpin 4s linear infinite}
+.neon-btn:hover,.neon-btn.is-active{color:#001414;box-shadow:0 0 10px #00ffcc,0 0 30px #00ffcc,0 0 70px rgba(0,255,204,.5);transform:translateY(-5px)}
+@keyframes neonSpin{to{transform:rotate(360deg)}}
+
+/* 4 — Glass Spin */
+.glass-btn::before{content:"";position:absolute;width:170%;height:280%;left:-35%;top:100%;border-radius:45%;background:linear-gradient(135deg,rgba(255,0,204,.7),rgba(0,234,255,.7));filter:blur(5px);transition:1s;z-index:1}
+.glass-btn:hover::before,.glass-btn.is-active::before{top:-100%;animation:glassSpin 6s linear infinite}
+.glass-btn:hover,.glass-btn.is-active{transform:translateY(-7px) scale(1.03);box-shadow:0 0 20px rgba(0,234,255,.5),0 0 50px rgba(255,0,204,.3)}
+@keyframes glassSpin{to{transform:rotate(360deg)}}
+
+/* 5 — Lava Fire */
+.lava-btn::before{content:"";position:absolute;width:200%;height:250%;left:-50%;top:100%;border-radius:45%;background:linear-gradient(135deg,#ff0055,#ff7a00,#ff003c);transition:1s;z-index:1}
+.lava-btn::after{content:"";position:absolute;width:160%;height:280%;left:-30%;top:120%;border-radius:45%;background:linear-gradient(135deg,#ffe000,#ff6a00,#ff003c);opacity:.8;transition:1.2s;z-index:1}
+.lava-btn:hover::before,.lava-btn.is-active::before{top:-70%;animation:lavaOne 5s linear infinite}
+.lava-btn:hover::after,.lava-btn.is-active::after{top:-60%;animation:lavaTwo 7s linear infinite}
+.lava-btn:hover,.lava-btn.is-active{transform:translateY(-6px) scale(1.04);box-shadow:0 0 20px #ff0055,0 0 50px rgba(255,78,0,.6)}
+@keyframes lavaOne{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes lavaTwo{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+
+@media(max-width:620px){.showcase{width:min(100% - 24px,440px);padding-top:24px}.page-heading{margin-bottom:24px}.demo-layout{grid-template-columns:1fr;gap:12px}.preview-panel{min-height:260px}.button-stage{min-height:165px}.code-panel{min-height:300px}.code-content{max-height:350px;font-size:9px}.controls{gap:18px}footer{padding-top:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
